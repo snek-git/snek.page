@@ -21,7 +21,8 @@ Personal website for Feliks/snek. Static site with no framework: plain HTML, CSS
 - **build.js** reads `posts/*.md`, parses YAML-like frontmatter, renders markdown with markdown-it at build time into `posts/*.html` (with meta/og tags), regenerates `feed.xml`, and regex-replaces the blog links section in `index.html`.
 - **Background art** (index.html only): picks a random image per theme, swaps on `themechange`. Repositions from fixed to static based on viewport width vs content width.
 - **Game of Life** (index.html only): interactive canvas at top of page. Pointer events, pauses when the tab is hidden, static under `prefers-reduced-motion`.
-- **Film gallery** (film.html): grid with lazy thumbs and a lightbox that loads `data-display` (2000px) with a "full res" link to `data-full`.
+- **Music** (index.html only): a YouTube thumbnail link that is swapped for the player on click, so the player never loads unasked. To change the video, edit the ID in both the link and the thumbnail URL.
+- **Film gallery** (film.html): each photo is a link to the full-res file around a lazy thumb. A `<dialog>` lightbox opens on click and loads `data-display` (2000px), with a "full res" link to the original.
 - **404 page** (404.html): Fate-themed. Pages serves it for any unknown path, so all its asset URLs must be absolute. The servant stats come from a hash of the path. Art goes in `img/404.webp` (the `<img>` removes itself if the file is missing). The summon pool is a hardcoded list in the page; update it when projects change.
 - **Share page** (share.html): auto-generated file browser for `share/`. Hash-based navigation, client-side markdown rendering for `.md` files (markdown-it CDN), direct download for other files. Link files as `snek.page/share.html#/path/to/file.md`.
 
@@ -40,7 +41,7 @@ Personal website for Feliks/snek. Static site with no framework: plain HTML, CSS
 ## Adding Film Photos
 
 1. Add full-res to `img/film/`, generate thumbnails into `img/film/thumbs/` and lightbox copies into `img/film/display/`
-2. Add an `<img>` to the `film.html` grid with `data-display` and `data-full`, plus `loading="lazy"`
+2. Copy an `<a>` line in the `film.html` grid and update its `href` (full-res), `data-display`, thumbnail `src` and `alt`
 
 ## Deployment
 

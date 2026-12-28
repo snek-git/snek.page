@@ -90,8 +90,35 @@
       font-size: 1px;
       opacity: 0.01;
     }
+    .video {
+      display: block;
+      position: relative;
+      box-sizing: border-box;
+      width: 380px;
+      max-width: calc(100% - 1rem);
+      aspect-ratio: 16 / 9;
+      border: none;
+    }
+    .video img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .video::after {
+      content: "▶";
+      position: absolute;
+      inset: 0;
+      margin: auto;
+      width: 3.5rem;
+      height: 2.5rem;
+      line-height: 2.5rem;
+      text-align: center;
+      background: rgba(0, 0, 0, 0.75);
+      color: #fff;
+    }
     .game-of-life {
-      position: fixed;
+      position: absolute;
       top: 0;
       left: 1rem;
       right: 1rem;
@@ -153,7 +180,7 @@
     <div class="col-side">
       <section>
         <h3>music</h3>
-        <iframe width="380" height="214" src="https://www.youtube.com/embed/xLfm2nnCOpc" frameborder="0" allowfullscreen style="max-width: 100%;"></iframe>
+        <a class="video" id="video" href="https://www.youtube.com/watch?v=xLfm2nnCOpc"><img src="https://i.ytimg.com/vi/xLfm2nnCOpc/hqdefault.jpg" alt="play C418 - Alpha"></a>
       </section>
     </div>
   </div>
@@ -163,7 +190,7 @@
   <a class="art-credit"></a>
   <script>
     const aabx315 = { name: 'aabx315', url: 'https://x.com/aabx315' };
-    const sakana = { name: 'sakana', url: 'https://www.pixiv.net/users/116739418' };
+    const sakana = { name: 'sakana' }; // no active profile to link
     const bearBoss = { name: 'BEAR_BOSS', url: 'https://x.com/BEARBOS56330887' };
     const bothThemes = [
       { src: 'img/jalter.webp', artist: sakana },
@@ -191,7 +218,8 @@
       const { src, artist } = images[Math.floor(Math.random() * images.length)];
       bgImg.src = src;
       bgImg.alt = artCredit.textContent = `art by ${artist.name}`;
-      artCredit.href = artist.url;
+      if (artist.url) artCredit.href = artist.url;
+      else artCredit.removeAttribute('href');
     }
 
     applyArt();
@@ -211,6 +239,21 @@
     window.addEventListener('resize', checkPosition);
     bgImg.addEventListener('load', checkPosition);
     checkPosition();
+
+    // Load the YouTube player only when asked for
+    const video = document.getElementById('video');
+    video.addEventListener('click', (e) => {
+      if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+      e.preventDefault();
+      const player = document.createElement('iframe');
+      player.className = 'video';
+      player.title = 'YouTube player';
+      player.allow = 'autoplay; encrypted-media; fullscreen';
+      player.referrerPolicy = 'strict-origin-when-cross-origin';
+      player.src = `https://www.youtube.com/embed/${new URL(video.href).searchParams.get('v')}?autoplay=1`;
+      video.replaceWith(player);
+      player.focus();
+    });
 
     // Game of Life
     const golCanvas = document.getElementById('gol');

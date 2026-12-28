@@ -17,6 +17,9 @@
       max-width: 1200px;
       margin: 0 auto;
     }
+    html:has(.lightbox[open]) {
+      overflow: hidden;
+    }
     h1 {
       margin-bottom: 1.5rem;
     }
@@ -25,62 +28,76 @@
       grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
       gap: 1rem;
     }
+    .grid a {
+      transition: transform 0.2s;
+    }
+    .grid a:hover {
+      transform: scale(1.02);
+    }
+    .grid a:focus-visible {
+      outline: 3px solid var(--link);
+      outline-offset: 2px;
+    }
     .grid img {
+      display: block;
       width: 100%;
       height: 250px;
       object-fit: cover;
-      cursor: pointer;
-      transition: transform 0.2s;
-    }
-    .grid img:hover {
-      transform: scale(1.02);
     }
     .lightbox {
-      display: none;
-      position: fixed;
-      top: 0;
-      left: 0;
+      box-sizing: border-box;
       width: 100%;
       height: 100%;
+      max-width: none;
+      max-height: none;
+      padding: 0.5rem;
+      border: none;
       background: rgba(0, 0, 0, 0.9);
-      z-index: 300;
-      justify-content: center;
-      align-items: center;
     }
-    .lightbox.active {
-      display: flex;
+    .lightbox::backdrop {
+      background: none;
+    }
+    .lightbox[open] {
+      display: grid;
+      grid-template:
+        ".    .     close" auto
+        "prev photo next" minmax(0, 1fr)
+        ".    full  ." auto
+        / auto minmax(0, 1fr) auto;
+      place-items: center;
     }
     .lightbox img {
-      max-width: 90%;
-      max-height: 90%;
-      object-fit: contain;
+      grid-area: photo;
+      max-width: 100%;
+      max-height: 100%;
     }
-    .lightbox-close {
-      position: absolute;
-      top: 20px;
-      right: 30px;
+    .lightbox button {
+      padding: 0.5rem 1rem;
+      border: none;
+      background: none;
       color: white;
-      font-size: 30px;
+      font-size: 36px;
+      line-height: 1;
       cursor: pointer;
     }
-    .lightbox-prev, .lightbox-next {
-      position: absolute;
-      top: 50%;
-      transform: translateY(-50%);
-      color: white;
-      font-size: 40px;
-      cursor: pointer;
-      padding: 1rem;
-      user-select: none;
-    }
-    .lightbox-prev { left: 20px; }
-    .lightbox-next { right: 20px; }
+    .lightbox-close { grid-area: close; }
+    .lightbox-prev { grid-area: prev; }
+    .lightbox-next { grid-area: next; }
     .lightbox-full,
     .lightbox-full:visited {
-      position: absolute;
-      bottom: 15px;
+      grid-area: full;
+      padding: 0.5rem;
       color: #ccc;
       font-size: 13px;
+    }
+    @media (max-width: 800px) {
+      .lightbox[open] {
+        grid-template:
+          ".     .     close" auto
+          "photo photo photo" minmax(0, 1fr)
+          "prev  full  next" auto
+          / auto minmax(0, 1fr) auto;
+      }
     }
   </style>
 </head>
@@ -89,78 +106,69 @@
   <div class="back-link"><a href="/">← back</a></div>
   <h1>film</h1>
   <div class="grid" id="grid">
-    <img src="img/film/thumbs/karmir_218765.jpg" data-display="img/film/display/karmir_218765.jpg" data-full="img/film/karmir_218765.jpg" loading="lazy" alt="">
-    <img src="img/film/thumbs/karmir_218786.jpg" data-display="img/film/display/karmir_218786.jpg" data-full="img/film/karmir_218786.jpg" loading="lazy" alt="">
-    <img src="img/film/thumbs/karmir_218792.jpg" data-display="img/film/display/karmir_218792.jpg" data-full="img/film/karmir_218792.jpg" loading="lazy" alt="">
-    <img src="img/film/thumbs/karmir_218799.jpg" data-display="img/film/display/karmir_218799.jpg" data-full="img/film/karmir_218799.jpg" loading="lazy" alt="">
-    <img src="img/film/thumbs/karmir_218811.jpg" data-display="img/film/display/karmir_218811.jpg" data-full="img/film/karmir_218811.jpg" loading="lazy" alt="">
-    <img src="img/film/thumbs/karmir_218813.jpg" data-display="img/film/display/karmir_218813.jpg" data-full="img/film/karmir_218813.jpg" loading="lazy" alt="">
-    <img src="img/film/thumbs/karmir_218818.jpg" data-display="img/film/display/karmir_218818.jpg" data-full="img/film/karmir_218818.jpg" loading="lazy" alt="">
-    <img src="img/film/thumbs/karmir_218825.jpg" data-display="img/film/display/karmir_218825.jpg" data-full="img/film/karmir_218825.jpg" loading="lazy" alt="">
-    <img src="img/film/thumbs/karmir_218830.jpg" data-display="img/film/display/karmir_218830.jpg" data-full="img/film/karmir_218830.jpg" loading="lazy" alt="">
-    <img src="img/film/thumbs/karmir_218832.jpg" data-display="img/film/display/karmir_218832.jpg" data-full="img/film/karmir_218832.jpg" loading="lazy" alt="">
-    <img src="img/film/thumbs/karmir_218833.jpg" data-display="img/film/display/karmir_218833.jpg" data-full="img/film/karmir_218833.jpg" loading="lazy" alt="">
-    <img src="img/film/thumbs/karmir_218835.jpg" data-display="img/film/display/karmir_218835.jpg" data-full="img/film/karmir_218835.jpg" loading="lazy" alt="">
-    <img src="img/film/thumbs/karmir_218837.jpg" data-display="img/film/display/karmir_218837.jpg" data-full="img/film/karmir_218837.jpg" loading="lazy" alt="">
-    <img src="img/film/thumbs/karmir_218839.jpg" data-display="img/film/display/karmir_218839.jpg" data-full="img/film/karmir_218839.jpg" loading="lazy" alt="">
-    <img src="img/film/thumbs/karmir_218840.jpg" data-display="img/film/display/karmir_218840.jpg" data-full="img/film/karmir_218840.jpg" loading="lazy" alt="">
-    <img src="img/film/thumbs/karmir_218848.jpg" data-display="img/film/display/karmir_218848.jpg" data-full="img/film/karmir_218848.jpg" loading="lazy" alt="">
-    <img src="img/film/thumbs/karmir_218851.jpg" data-display="img/film/display/karmir_218851.jpg" data-full="img/film/karmir_218851.jpg" loading="lazy" alt="">
-    <img src="img/film/thumbs/karmir_218862.jpg" data-display="img/film/display/karmir_218862.jpg" data-full="img/film/karmir_218862.jpg" loading="lazy" alt="">
-    <img src="img/film/thumbs/karmir_218865.jpg" data-display="img/film/display/karmir_218865.jpg" data-full="img/film/karmir_218865.jpg" loading="lazy" alt="">
-    <img src="img/film/thumbs/karmir_218867.jpg" data-display="img/film/display/karmir_218867.jpg" data-full="img/film/karmir_218867.jpg" loading="lazy" alt="">
-    <img src="img/film/thumbs/karmir_218874.jpg" data-display="img/film/display/karmir_218874.jpg" data-full="img/film/karmir_218874.jpg" loading="lazy" alt="">
-    <img src="img/film/thumbs/karmir_218881.jpg" data-display="img/film/display/karmir_218881.jpg" data-full="img/film/karmir_218881.jpg" loading="lazy" alt="">
+    <a href="img/film/karmir_218765.jpg" data-display="img/film/display/karmir_218765.jpg"><img src="img/film/thumbs/karmir_218765.jpg" loading="lazy" alt="film photo 1"></a>
+    <a href="img/film/karmir_218786.jpg" data-display="img/film/display/karmir_218786.jpg"><img src="img/film/thumbs/karmir_218786.jpg" loading="lazy" alt="film photo 2"></a>
+    <a href="img/film/karmir_218792.jpg" data-display="img/film/display/karmir_218792.jpg"><img src="img/film/thumbs/karmir_218792.jpg" loading="lazy" alt="film photo 3"></a>
+    <a href="img/film/karmir_218799.jpg" data-display="img/film/display/karmir_218799.jpg"><img src="img/film/thumbs/karmir_218799.jpg" loading="lazy" alt="film photo 4"></a>
+    <a href="img/film/karmir_218811.jpg" data-display="img/film/display/karmir_218811.jpg"><img src="img/film/thumbs/karmir_218811.jpg" loading="lazy" alt="film photo 5"></a>
+    <a href="img/film/karmir_218813.jpg" data-display="img/film/display/karmir_218813.jpg"><img src="img/film/thumbs/karmir_218813.jpg" loading="lazy" alt="film photo 6"></a>
+    <a href="img/film/karmir_218818.jpg" data-display="img/film/display/karmir_218818.jpg"><img src="img/film/thumbs/karmir_218818.jpg" loading="lazy" alt="film photo 7"></a>
+    <a href="img/film/karmir_218825.jpg" data-display="img/film/display/karmir_218825.jpg"><img src="img/film/thumbs/karmir_218825.jpg" loading="lazy" alt="film photo 8"></a>
+    <a href="img/film/karmir_218830.jpg" data-display="img/film/display/karmir_218830.jpg"><img src="img/film/thumbs/karmir_218830.jpg" loading="lazy" alt="film photo 9"></a>
+    <a href="img/film/karmir_218832.jpg" data-display="img/film/display/karmir_218832.jpg"><img src="img/film/thumbs/karmir_218832.jpg" loading="lazy" alt="film photo 10"></a>
+    <a href="img/film/karmir_218833.jpg" data-display="img/film/display/karmir_218833.jpg"><img src="img/film/thumbs/karmir_218833.jpg" loading="lazy" alt="film photo 11"></a>
+    <a href="img/film/karmir_218835.jpg" data-display="img/film/display/karmir_218835.jpg"><img src="img/film/thumbs/karmir_218835.jpg" loading="lazy" alt="film photo 12"></a>
+    <a href="img/film/karmir_218837.jpg" data-display="img/film/display/karmir_218837.jpg"><img src="img/film/thumbs/karmir_218837.jpg" loading="lazy" alt="film photo 13"></a>
+    <a href="img/film/karmir_218839.jpg" data-display="img/film/display/karmir_218839.jpg"><img src="img/film/thumbs/karmir_218839.jpg" loading="lazy" alt="film photo 14"></a>
+    <a href="img/film/karmir_218840.jpg" data-display="img/film/display/karmir_218840.jpg"><img src="img/film/thumbs/karmir_218840.jpg" loading="lazy" alt="film photo 15"></a>
+    <a href="img/film/karmir_218848.jpg" data-display="img/film/display/karmir_218848.jpg"><img src="img/film/thumbs/karmir_218848.jpg" loading="lazy" alt="film photo 16"></a>
+    <a href="img/film/karmir_218851.jpg" data-display="img/film/display/karmir_218851.jpg"><img src="img/film/thumbs/karmir_218851.jpg" loading="lazy" alt="film photo 17"></a>
+    <a href="img/film/karmir_218862.jpg" data-display="img/film/display/karmir_218862.jpg"><img src="img/film/thumbs/karmir_218862.jpg" loading="lazy" alt="film photo 18"></a>
+    <a href="img/film/karmir_218865.jpg" data-display="img/film/display/karmir_218865.jpg"><img src="img/film/thumbs/karmir_218865.jpg" loading="lazy" alt="film photo 19"></a>
+    <a href="img/film/karmir_218867.jpg" data-display="img/film/display/karmir_218867.jpg"><img src="img/film/thumbs/karmir_218867.jpg" loading="lazy" alt="film photo 20"></a>
+    <a href="img/film/karmir_218874.jpg" data-display="img/film/display/karmir_218874.jpg"><img src="img/film/thumbs/karmir_218874.jpg" loading="lazy" alt="film photo 21"></a>
+    <a href="img/film/karmir_218881.jpg" data-display="img/film/display/karmir_218881.jpg"><img src="img/film/thumbs/karmir_218881.jpg" loading="lazy" alt="film photo 22"></a>
   </div>
-  <div class="lightbox" id="lightbox">
-    <span class="lightbox-close">&times;</span>
-    <span class="lightbox-prev">&#10094;</span>
-    <img id="lightbox-img" src="" alt="">
-    <span class="lightbox-next">&#10095;</span>
-    <a class="lightbox-full" id="lightbox-full" href="" target="_blank">full res</a>
-  </div>
+  <dialog class="lightbox" id="lightbox" aria-label="photo viewer">
+    <button class="lightbox-close" aria-label="close">&times;</button>
+    <button class="lightbox-prev" aria-label="previous photo">&#10094;</button>
+    <img id="lightbox-img" alt="">
+    <a class="lightbox-full" id="lightbox-full" target="_blank">full res</a>
+    <button class="lightbox-next" aria-label="next photo">&#10095;</button>
+  </dialog>
   <script>
-    const grid = document.getElementById('grid');
     const lightbox = document.getElementById('lightbox');
     const lightboxImg = document.getElementById('lightbox-img');
     const lightboxFull = document.getElementById('lightbox-full');
-    const images = Array.from(grid.querySelectorAll('img'));
+    const photos = [...document.querySelectorAll('#grid a')];
     let currentIndex = 0;
 
-    function showImage(index) {
-      currentIndex = (index + images.length) % images.length;
-      lightboxImg.src = images[currentIndex].dataset.display;
-      lightboxFull.href = images[currentIndex].dataset.full;
+    function showPhoto(index) {
+      currentIndex = (index + photos.length) % photos.length;
+      const photo = photos[currentIndex];
+      lightboxImg.src = photo.dataset.display;
+      lightboxImg.alt = photo.querySelector('img').alt;
+      lightboxFull.href = photo.href;
     }
 
-    grid.addEventListener('click', (e) => {
-      if (e.target.tagName === 'IMG') {
-        showImage(images.indexOf(e.target));
-        lightbox.classList.add('active');
-      }
-    });
+    photos.forEach((photo, index) => photo.addEventListener('click', (e) => {
+      if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+      e.preventDefault();
+      showPhoto(index);
+      lightbox.showModal();
+    }));
 
     lightbox.addEventListener('click', (e) => {
-      if (e.target === lightbox || e.target.classList.contains('lightbox-close')) {
-        lightbox.classList.remove('active');
-      }
+      if (e.target === lightbox) lightbox.close();
     });
+    document.querySelector('.lightbox-close').addEventListener('click', () => lightbox.close());
+    document.querySelector('.lightbox-prev').addEventListener('click', () => showPhoto(currentIndex - 1));
+    document.querySelector('.lightbox-next').addEventListener('click', () => showPhoto(currentIndex + 1));
 
-    document.querySelector('.lightbox-prev').addEventListener('click', (e) => {
-      e.stopPropagation();
-      showImage(currentIndex - 1);
-    });
-
-    document.querySelector('.lightbox-next').addEventListener('click', (e) => {
-      e.stopPropagation();
-      showImage(currentIndex + 1);
-    });
-
-    document.addEventListener('keydown', (e) => {
-      if (!lightbox.classList.contains('active')) return;
-      if (e.key === 'Escape') lightbox.classList.remove('active');
-      if (e.key === 'ArrowLeft') showImage(currentIndex - 1);
-      if (e.key === 'ArrowRight') showImage(currentIndex + 1);
+    // Escape is handled by the dialog itself.
+    lightbox.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') showPhoto(currentIndex - 1);
+      if (e.key === 'ArrowRight') showPhoto(currentIndex + 1);
     });
   </script>
 </body>
