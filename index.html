@@ -25,16 +25,22 @@
       z-index: -1;
     }
     .bg-art img {
+      display: block;
       height: auto;
     }
     .bg-art.at-bottom {
       position: static;
       margin-top: 2rem;
     }
+    .bg-art.at-bottom img {
+      max-width: 100%;
+    }
     .art-credit {
       position: fixed;
       bottom: 5px;
       right: 10px;
+      padding: 1px 4px;
+      background: var(--bg);
       font-size: 10px;
     }
     .art-credit.at-bottom {
@@ -152,12 +158,28 @@
     </div>
   </div>
   <div class="bg-art">
-    <img id="bg-img" alt="art by aabx315">
+    <img id="bg-img">
   </div>
-  <a href="https://x.com/aabx315" class="art-credit">art by aabx315</a>
+  <a class="art-credit"></a>
   <script>
-    const darkImages = ['img/lilith1.webp', 'img/lilith2.webp'];
-    const lightImages = ['img/lilith1_light.webp', 'img/lilith2_light.webp', 'img/lilith3_light.webp'];
+    const aabx315 = { name: 'aabx315', url: 'https://x.com/aabx315' };
+    const sakana = { name: 'sakana', url: 'https://www.pixiv.net/users/116739418' };
+    const bearBoss = { name: 'BEAR_BOSS', url: 'https://x.com/BEARBOS56330887' };
+    const bothThemes = [
+      { src: 'img/jalter.webp', artist: sakana },
+      { src: 'img/shinjuku.webp', artist: bearBoss },
+    ];
+    const darkImages = [
+      { src: 'img/lilith1.webp', artist: aabx315 },
+      { src: 'img/lilith2.webp', artist: aabx315 },
+      ...bothThemes,
+    ];
+    const lightImages = [
+      { src: 'img/lilith1_light.webp', artist: aabx315 },
+      { src: 'img/lilith2_light.webp', artist: aabx315 },
+      { src: 'img/lilith3_light.webp', artist: aabx315 },
+      ...bothThemes,
+    ];
     const bgImg = document.getElementById('bg-img');
     const bgArt = document.querySelector('.bg-art');
     const artCredit = document.querySelector('.art-credit');
@@ -166,7 +188,10 @@
 
     function applyArt() {
       const images = isDark() ? darkImages : lightImages;
-      bgImg.src = images[Math.floor(Math.random() * images.length)];
+      const { src, artist } = images[Math.floor(Math.random() * images.length)];
+      bgImg.src = src;
+      bgImg.alt = artCredit.textContent = `art by ${artist.name}`;
+      artCredit.href = artist.url;
     }
 
     applyArt();
